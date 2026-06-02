@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission to Save Our BTech Friend</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;margin:0}
+header{background:#0b3d91;color:white;text-align:center;padding:50px 20px}
+.container{max-width:900px;margin:auto;padding:20px}
+.card{background:white;padding:20px;border-radius:12px;margin:20px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.btn{display:inline-block;background:#0b3d91;color:white;text-decoration:none;padding:14px 28px;border-radius:8px;font-weight:bold}
+button{padding:10px 16px;margin:5px;cursor:pointer}
+img{max-width:100%;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>Mission to Save Our BTech Friend</h1>
+<p>Please support our friend during a difficult time.</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Target: ₹30,000</h2>
+<p>Due to personal and confidential circumstances, we are requesting support from friends and well-wishers.</p>
+</div>
+
+<div class="card">
+<h2>Donate Now</h2>
+<p>Click the button below to pay using any UPI app.</p>
+<a class="btn" href="upi://pay?pa=8187874402@ptsbi&pn=Vinod%20Kumar&cu=INR">Donate via UPI</a>
+<p><strong>UPI ID:</strong> 8187874402@ptsbi</p>
+<img src="qr_payment.jpeg" alt="QR Code">
+</div>
+
+<div class="card">
+<h2>Quick Poll</h2>
+<p>Have you already been contacted regarding this fundraiser?</p>
+
+<button onclick="vote('yes')">✅ Yes, I was informed</button>
+<button onclick="vote('no')">❌ No, First time hearing about it</button>
+
+<h3>Results</h3>
+<p>Yes: <span id="yes">0</span>%</p>
+<p>No: <span id="no">0</span>%</p>
+</div>
+
+<div class="card">
+<h2>Organized By</h2>
+<p><strong>BTech 2019–2023 Batch</strong></p>
+</div>
+</div>
+
+<script>
+let yesVotes = 0;
+let noVotes = 0;
+
+function vote(choice){
+ if(choice==='yes'){ yesVotes++; }
+ else { noVotes++; }
+
+ let total = yesVotes + noVotes;
+
+ document.getElementById('yes').innerText =
+ ((yesVotes/total)*100).toFixed(0);
+
+ document.getElementById('no').innerText =
+ ((noVotes/total)*100).toFixed(0);
+}
+</script>
+
+</body>
+</html>
